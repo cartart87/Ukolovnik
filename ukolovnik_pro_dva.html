@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Úkolovník pro dva — dlouhá erotická verze</title>
+  <style>
+    :root { --bg:#121212; --panel:#1f1f1f; --muted:#9aa0a6; --brand:#ff4d88; --accent:#ff9900; --ink:#e6e6e6; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#fff;}
+    .wrap{max-width:980px;margin:0 auto;padding:24px}
+    h1{margin:0 0 8px;color:var(--brand);font-size:28px}
+    .subtitle{margin:0 0 16px;color:var(--muted)}
+    .levels{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    button{border:0;border-radius:12px;padding:10px 14px;font-size:16px;cursor:pointer}
+    .level-btn{background:var(--brand);opacity:.7}
+    .level-btn.active{opacity:1;outline:2px solid #fff3;}
+    .help-btn{background:#2a2a2a}
+    .task{margin-top:16px;background:var(--panel);border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;font-size:18px}
+    .timer{font-size:20px;color:var(--accent);margin-top:10px;}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+    .primary{background:var(--accent)}
+    .ghost{background:#2a2a2a;color:#fff}
+    .meta{margin-top:8px;color:var(--muted);font-size:14px}
+    .pill{font-size:12px;padding:2px 8px;border-radius:999px;background:#2a2a2a;margin-left:8px}
+    dialog{border:0;border-radius:16px;padding:0;max-width:920px;width:92vw;background:#0d0d0d;color:#fff}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222}
+    .modal-body{padding:16px;max-height:70vh;overflow:auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#151515;border:1px solid #222;border-radius:12px;padding:12px}
+    .card h3{margin:0 0 8px;font-size:16px;color:#fff}
+    .card p{margin:6px 0 0;color:#c9c9c9;font-size:14px;line-height:1.35}
+    svg{width:100%;height:150px;background:#0f0f0f;border-radius:10px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;background:#222;border:1px solid #333;border-radius:6px;padding:2px 6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Úkolovník pro dva ❤️🔥</h1>
+    <p class="subtitle">Vyberte úroveň a spusťte úkol. U erotických/penetrativních úkolů běží automaticky <b>3 minuty</b>, u ostatních <b>60 s</b>.<span class="pill">bez anální tématiky</span></p>
+
+    <div class="levels" id="levels">
+      <button class="level-btn active" data-level="medium">🔥 Střední</button>
+      <button class="level-btn" data-level="hard">😈 Intenzivní</button>
+      <button class="help-btn" id="helpBtn">❓ Nápověda k polohám</button>
+    </div>
+
+    <div class="task" id="taskBox">
+      Zatím žádný úkol… Klikněte na „Nový úkol“.
+      <div class="timer" id="timer"></div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="newTaskBtn">Nový úkol</button>
+      <button class="ghost" id="resetBtn">Reset kol</button>
+      <span class="meta" id="counter"></span>
+    </div>
+  </div>
+
+  <dialog id="helpDialog">
+    <div class="modal-head">
+      <strong>Nápověda k polohám (schematické nákresy)</strong>
+      <button class="ghost" id="closeHelp"><span class="kbd">Esc</span> Zavřít</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid">
+        <div class="card">
+          <h3>Lotus / Yab‑Yum</h3>
+          <svg viewBox="0 0 200 120" aria-label="Lotus">
+            <g stroke="white" fill="none" stroke-width="3">
+              <circle cx="90" cy="35" r="10"/><circle cx="115" cy="28" r="10"/>
+              <path d="M80 45 Q100 60 120 45" />
+              <path d="M85 55 Q90 90 70 105" />
+              <path d="M115 55 Q110 90 130 105" />
+              <path d="M95 60 Q100 75 95 90" />
+              <path d="M105 60 Q100 75 105 90" />
+            </g>
+          </svg>
+          <p>Sed na klíně čelem k sobě, pomalé vlny pánví, hluboký oční kontakt.</p>
+        </div>
+        <div class="card">
+          <h3>Cowgirl</h3>
+          <svg viewBox="0 0 200 120" aria-label="Cowgirl">
+            <g stroke="white" fill="none" stroke-width="3">
+              <rect x="40" y="90" width="120" height="6" fill="#fff"/>
+              <circle cx="70" cy="55" r="10"/><circle cx="120" cy="35" r="10"/>
+              <path d="M60 65 Q70 80 60 90" />
+              <path d="M80 65 Q90 80 85 90" />
+              <path d="M110 45 Q120 60 130 80" />
+              <path d="M125 45 Q135 60 145 80" />
+            </g>
+          </svg>
+          <p>Přijímající nahoře, kontrola tempa a hloubky.</p>
+        </div>
+        <div class="card">
+          <h3>Reverse Cowgirl</h3>
+          <svg viewBox="0 0 200 120" aria-label="Reverse Cowgirl">
+            <g stroke="white" fill="none" stroke-width="3">
+              <rect x="40" y="92" width="120" height="6" fill="#fff"/>
+              <circle cx="70" cy="55" r="10"/><circle cx="120" cy="35" r="10"/>
+              <path d="M60 65 Q70 80 60 92" />
+              <path d="M80 65 Q90 80 85 92" />
+              <path d="M110 45 Q105 60 95 80" />
+              <path d="M125 45 Q115 60 105 80" />
+            </g>
+          </svg>
+          <p>Nahoře zády k partnerovi, pomalé dosedy a výdrže.</p>
+        </div>
+        <div class="card">
+          <h3>Side‑lying (na boku)</h3>
+          <svg viewBox="0 0 200 120" aria-label="Side-lying">
+            <g stroke="white" fill="none" stroke-width="3">
+              <rect x="20" y="90" width="160" height="6" fill="#fff"/>
+              <circle cx="70" cy="70" r="10"/><circle cx="110" cy="65" r="10"/>
+              <path d="M60 78 L45 90" /><path d="M80 78 L95 90" />
+              <path d="M100 72 L120 90" /><path d="M120 70 L140 90" />
+            </g>
+          </svg>
+          <p>Blízký kontakt, mělké tahy, pohodlné na delší hraní.</p>
+        </div>
+        <div class="card">
+          <h3>Edge of Bed (okraj postele)</h3>
+          <svg viewBox="0 0 200 120" aria-label="Edge">
+            <g stroke="white" fill="none" stroke-width="3">
+              <rect x="20" y="80" width="120" height="10" fill="#fff"/>
+              <circle cx="50" cy="60" r="10"/><circle cx="150" cy="70" r="10"/>
+              <path d="M40 70 L30 80" /><path d="M60 70 L70 80" />
+              <path d="M140 78 L150 90" /><path d="M160 78 L170 90" />
+            </g>
+          </svg>
+          <p>Přijímající leží u okraje, dávající stojí/klečí, snadná změna úhlu.</p>
+        </div>
+        <div class="card">
+          <h3>Chair Straddle (na židli)</h3>
+          <svg viewBox="0 0 200 120" aria-label="Chair">
+            <g stroke="white" fill="none" stroke-width="3">
+              <rect x="75" y="85" width="50" height="6" fill="#fff"/>
+              <rect x="75" y="60" width="6" height="25" fill="#fff"/>
+              <rect x="119" y="60" width="6" height="25" fill="#fff"/>
+              <circle cx="100" cy="45" r="10"/><circle cx="85" cy="35" r="10"/>
+              <path d="M95 55 Q90 70 85 85" />
+              <path d="M105 55 Q110 70 120 85" />
+            </g>
+          </svg>
+          <p>Sed na židli, druhý si přisedne obkročmo – kontrola tempa a tlaku.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px;color:#bdbdbd">Náčrty jsou zjednodušené, slouží jen jako orientace. Upravte polštáře a úhly tak, jak je vám příjemné.</p>
+    </div>
+  </dialog>
+
+  <script>
+  (function(){
+    'use strict';
+
+    // Delší časovač (180 s) u úkolů s tagy níže
+    const LONG_TAGS = new Set(['sex','oral','penetration','fingers-in']);
+
+    // Seznam úkolů (rozšířený) – dospělí, konsenzuální, bez anální tématiky
+    const tasks = {
+      medium: [
+        {text:"Udělej partnerovi masáž olejem po dobu 3 minut.", tags:[]},
+        {text:"Líbej partnera pouze na krku po 2 minuty.", tags:[]},
+        {text:"Sedni si na partnera a šeptem mu řekni, co chceš udělat.", tags:[]},
+        {text:"Nech partnera líbat tvé ucho a krk po 1 minutu.", tags:[]},
+        {text:"Jemně přejížděj nehty po partnerových zádech.", tags:[]},
+        {text:"Polož partnera na záda a masíruj mu hrudník.", tags:[]},
+        {text:"Zatancuj partnerovi svůdný tanec.", tags:[]},
+        {text:"Polib partnera 10× na různá místa.", tags:[]},
+        {text:"Jemně kousni partnera do rtu a pokračuj v polibku.", tags:[]},
+        {text:"Masíruj partnerovi chodidla po dobu 2 minut.", tags:[]},
+        {text:"Polib partnera zezadu na krk, když nic nečeká.", tags:[]},
+        {text:"Přejížděj partnerovi prstem po rtech a pak ho polib.", tags:[]},
+        {text:"Sedněte si naproti sobě a krmte se navzájem ovocem.", tags:[]},
+        {text:"Líbej partnera na ramena po dobu 1 minuty.", tags:[]},
+        {text:"Jemně přejížděj špičkou nosu po partnerově tváři.", tags:[]},
+        {text:"Objímejte se beze slov po dobu 2 minut.", tags:[]},
+        {text:"Dejte si navzájem masáž rukou.", tags:[]},
+        {text:"Zavři oči a nech partnera, aby tě políbil, kde chce.", tags:[]},
+        {text:"Polib partnera, když se nedívá.", tags:[]},
+        {text:"Lehni si na partnera a usmívej se mu do očí.", tags:[]},
+        {text:"Dejte si navzájem 5 jemných kousnutí.", tags:[]},
+        {text:"Objímejte se a kývejte se do rytmu hudby.", tags:[]},
+        {text:"Podrž partnera kolem pasu po dobu 1 minuty.", tags:[]},
+        {text:"Sdílejte spolu skleničku nápoje.", tags:[]},
+        {text:"Držte se kolem ramen při chůzi po místnosti.", tags:[]},
+        {text:"Polib partnera pod tričkem.", tags:[]},
+        {text:"Použij kostku ledu na partnerovu kůži (krk, zápěstí, klíční kosti).", tags:[]},
+        {text:"Sedni si partnerovi na klín čelem k němu a jen se objímejte.", tags:[]},
+        {text:"Líbej partnera od krku až po pupík.", tags:[]},
+        {text:"Hlaď partnera přes oblečení na intimních místech (něžně).", tags:[]},
+        {text:"Polib partnera na vnitřní stranu stehna (přes oblečení).", tags:[]},
+        {text:"Jemně přejížděj rty po partnerově krku.", tags:[]},
+        {text:"Dejte si navzájem pět dlouhých, pomalých polibků.", tags:[]},
+        {text:"Nech partnera, aby ti šeptal odvážné myšlenky do ucha.", tags:[]},
+        {text:"Jemně drž partnera za bradu a polib ho s vedením.", tags:[]},
+        {text:"Hra teplot: teplý nápoj – pak studený dotek (na krk, ucho).", tags:[]},
+        {text:"Pomalý \"necking\": 90 s jen na krk a klíční kosti.", tags:[]},
+        {text:"Přetahujte se o polibek – kdo uhne, splní přání druhého.", tags:[]},
+        {text:"Vezmi partnerovu ruku a veď ji přes místa, která chceš.", tags:[]},
+        {text:"Zakruť boky v jeho/jejím objetí 60 s.", tags:[]},
+        {text:"Vůně na pulsní body – nechte partnera přivonět a políbit.", tags:[]},
+        {text:"Jemné škrábání po zádech v rytmu pomalé hudby (2 min).", tags:[]},
+        {text:"Pomalý erotický tanec (jemný, bez svlékání).", tags:[]},
+        {text:"Hra \"kde chceš polibek?\" – partner ukazuje, ty plníš (1 min).", tags:[]},
+        {text:"Závoj smyslů: zavázané oči + jen dotyky prstů (2 min).", tags:[]},
+        {text:"Polibek přes látku košile/trička – vnímejte materiál (1 min).", tags:[]},
+        {text:"Sedněte si zády k sobě a jen si hlazte ruce a prsty (1–2 min).", tags:[]},
+        {text:"Lehký lap dance bez svlékání (1 min).", tags:[]},
+        {text:"Pomalé sundání jednoho kousku oblečení partnerovi (ty vybíráš).", tags:[]},
+        {text:"Jemné kroužky prstem kolem pupíku (30–60 s).", tags:[]},
+        {text:"Motýlí polibky (rychlé doteky řas) na tvář a krk (45 s).", tags:[]},
+        {text:"Tajné slovo pro \"pomaleji\" – 2 min hraní s tempem.", tags:[]},
+        {text:"Rty na rtech, ale bez jazyka – čisté napětí (1 min).", tags:[]},
+        {text:"Zrcadlové doteky: dělej přesně to, co ten druhý (1–2 min).", tags:[]},
+        {text:"Jako ve výtahu: 60 s intenzivních polibků a objetí (bez svlékání).", tags:[]},
+        {text:"Jemné foukání na krk a ucho, střídavě s polibky (1 min).", tags:[]},
+        {text:"Pomalé líbání dlaní a prstů – nechte čas (1–2 min).", tags:[]},
+        {text:"Masáž šíje sedícího partnera, polibky mezi prameny vlasů.", tags:[]},
+        {text:"Doteky přes zavřené víčka (velmi jemně), pak polibek na čelo.", tags:[]},
+        {text:"Šeptaná přání: každý řekne 3 věci, co by dnes chtěl zkustit.", tags:[]}
+      ],
+
+      hard: [
+        {text:"Orálně uspokoj partnera (ty dáváš) – soustřeď se na tempo a ruce.", tags:['oral']},
+        {text:"Nech partnera, aby tě orálně uspokojoval; veď ho rukou a hlasem.", tags:['oral']},
+        {text:"Drážděte se navzájem prsty až k vyvrcholení (podle tempa přijímajícího).", tags:['fingers-in']},
+        {text:"Poloha 69 – 3 minuty zaměřené na potěšení toho druhého.", tags:['oral','sex']},
+        {text:"Simulujte pohlavní styk přes oblečení a drážděte se třením boků.", tags:['sex']},
+        {text:"Nech partnera proniknout prsty dovnitř a diktuj rytmus i hloubku.", tags:['fingers-in','penetration']},
+        {text:"Lehni si a nech partnera lízat tvá intimní místa – dávej mu jasnou zpětnou vazbu.", tags:['oral']},
+        {text:"Pronikni do partnera/partnerky v pohodlné poloze a měň tempo podle společného dechu.", tags:['sex','penetration']},
+        {text:"Zavádějte si navzájem prsty – postupně přidávej tlak i tempo.", tags:['fingers-in']},
+        {text:"Vyzkoušejte novou polohu, kterou jste ještě neměli (pomalý začátek, pak tempo).", tags:['sex','penetration']},
+        {text:"Drážděte si bradavky navzájem – jazykem/prsty – a sledujte, co funguje.", tags:[]},
+        {text:"Tření tělo na tělo bez spodního prádla – snažte se zůstat těsně na hraně.", tags:['sex']},
+        {text:"Dávající zezadu u postele: měňte hloubku, komunikujte signály.", tags:['sex','penetration']},
+        {text:"Vezmi partnera jemně za vlasy a veď jeho/její hlavu při orálu (respekt komfort).", tags:['oral']},
+        {text:"Použij vibrátor během orálu nebo prstění – komunikujte sílu.", tags:['oral','fingers-in']},
+        {text:"Lap dance na klíně s pomalým třením – končí polibkem na krk.", tags:[]},
+        {text:"Pomalý striptýz: svlékni jeden kus po druhém, udržuj oční kontakt.", tags:[]},
+        {text:"Vyměňte si košile/košili a pokračujte v dráždění přes látku.", tags:[]},
+        {text:"Na stole/komodě: krátká epizoda pronikání se středním tempem.", tags:['sex','penetration']},
+        {text:"Zavaž partnerovi ruce šátkem a veď jeho/její ústa a ruce po svém těle.", tags:['oral','fingers-in']},
+        {text:"Kámasútra – Yab‑Yum (sed na klíně čelem): synchronizujte dech a pohyb.", tags:['sex','penetration']},
+        {text:"Kámasútra – Lotus: hluboký oční kontakt, krátké vlny pánve.", tags:['sex','penetration']},
+        {text:"Kámasútra – Cowgirl: přijímající nahoře, střídání hloubky a kroužení.", tags:['sex','penetration']},
+        {text:"Kámasútra – Reverse Cowgirl: nahoře zády, pomalé dosedy a výdrže.", tags:['sex','penetration']},
+        {text:"Kámasútra – Side‑lying (na boku): těsné objetí, jemné tempo.", tags:['sex','penetration']},
+        {text:"Kámasútra – Edge of Bed: přijímající leží u okraje, dávající stojí/klečí.", tags:['sex','penetration']},
+        {text:"Kámasútra – Chair Straddle: přes kolena/židli, dráždění tělem i rukama.", tags:['sex','penetration']},
+        {text:"Kámasútra – Bridge (most): podpírejte boky polštářem, měňte úhly.", tags:['sex','penetration']},
+        {text:"Kámasútra – CAT (upravená missionary): tření pánev–pánev, mělké tahy.", tags:['sex','penetration']},
+        {text:"Orální sex s ručním vedením tempa a tlaku (komunikujte gesty).", tags:['oral']},
+        {text:"Střídání orálu a prstění – 90 s a 90 s, vyměňte si role.", tags:['oral','fingers-in']},
+        {text:"Sex ve stoje opřený o stěnu – jen tolik, kolik je komfortní.", tags:['sex','penetration']},
+        {text:"Sprcha: kluzká masáž + orál nebo prsty, podle preferencí.", tags:['oral','fingers-in']},
+        {text:"Na boku zády k partnerovi: mělké pomalé pronikání, dlouhé výdrže.", tags:['sex','penetration']},
+        {text:"„Koníček“ (cowgirl): rychlé i pomalé intervaly – střídejte rytmy.", tags:['sex','penetration']},
+        {text:"„Misionář s nohama výš“: polštář pod pánev, krátké série tahů.", tags:['sex','penetration']},
+        {text:"Orál s pozorností na ruce a vnější dráždění druhé ruky.", tags:['oral']},
+        {text:"Prsty dovnitř + současné líbání krku/rtů – komunikujte, co je příjemné.", tags:['fingers-in']},
+        {text:"Dlouhé tření bez vniknutí – držte se na hraně a pozastavujte se.", tags:['sex']},
+        {text:"„Na židli“: přijímající nahoře, dávající sedí – blízký oční kontakt.", tags:['sex','penetration']},
+        {text:"„Kolébka“: přijímající na zádech, dávající klečí – měňte úhly.", tags:['sex','penetration']},
+        {text:"„Motýl“: pánev přijímajícího nad okrajem postele, dávající stojí.", tags:['sex','penetration']},
+        {text:"„Tanečník“: dávající stojí, přijímající jednou nohou obemkne bok.", tags:['sex','penetration']},
+        {text:"„Na bříšku“: mělké pomalé tahy, ruce na zádech a bocích.", tags:['sex','penetration']},
+        {text:"Dvojitá stimulace: prsty uvnitř + druhá ruka venku.", tags:['fingers-in']},
+        {text:"Orál s „pauzami“ – zastav, nadechni, pohlaď, znovu začni.", tags:['oral']},
+        {text:"Lap dance s třením přes spodní prádlo – končí polibkem na krk.", tags:[]},
+        {text:"Striptýz se světlem (např. lampička za zády) – stíny dělají své.", tags:[]},
+        {text:"„Kneeling embrace“: oba klečí, pomalé zasouvání s objímáním.", tags:['sex','penetration']},
+        {text:"„Seated lotus“: oba sedí, přirážení drobnými vlnami.", tags:['sex','penetration']},
+        {text:"„Na všech čtyřech“ u postele, ale jemné tempo a komunikace signály.", tags:['sex','penetration']},
+        {text:"Sprchový orál – krátké intervaly, dbejte na oporu a bezpečí.", tags:['oral']},
+        {text:"„Na boku tváří v tvář“: hlazení i líbání během mělkých tahů.", tags:['sex','penetration']},
+        {text:"Střídejte 30 s orál ↔ 30 s prsty, celkem 3 kola.", tags:['oral','fingers-in']},
+        {text:"Poloha „na okraji“ s oporou o ruce – zkoušejte různý sklon pánve.", tags:['sex','penetration']},
+        {text:"„Židle u stolu“: přijímající na kraji, dávající klečí – pomalé dosedy.", tags:['sex','penetration']}
+      ]
+    };
+
+    const state = {
+      currentLevel: 'medium',
+      used: { medium: new Set(), hard: new Set() },
+      timerId: null
+    };
+
+    const $ = sel => document.querySelector(sel);
+    const rand = arr => arr[Math.floor(Math.random()*arr.length)];
+
+    function available(level){
+      const all = tasks[level];
+      const used = state.used[level];
+      return all.filter(t => !used.has(t));
+    }
+
+    function pickTask(level){
+      let pool = available(level);
+      if(pool.length===0){
+        state.used[level].clear();
+        pool = available(level);
+      }
+      const choice = rand(pool);
+      state.used[level].add(choice);
+      return choice;
+    }
+
+    function durationFor(task){
+      const tags = task.tags || [];
+      const long = tags.some(t => LONG_TAGS.has(t));
+      return long ? 180 : 60;
+    }
+
+    function updateCounter(){
+      const all = tasks[state.currentLevel].length;
+      const left = available(state.currentLevel).length;
+      $('#counter').textContent = `Zbývá ${left} z ${all} úkolů`;
+    }
+
+    function setLevel(level){
+      state.currentLevel = level;
+      document.querySelectorAll('.level-btn').forEach(b=>b.classList.toggle('active', b.dataset.level===level));
+      $('#taskBox').innerHTML = `Úroveň nastavena: ${level==='medium'?'Střední':'Intenzivní'}`;
+      updateCounter();
+    }
+
+    function startTimer(seconds){
+      clearInterval(state.timerId);
+      const timerEl = $('#timer');
+      let remaining = seconds;
+      timerEl.textContent = `⏳ ${remaining}s`;
+      state.timerId = setInterval(()=>{
+        remaining--;
+        timerEl.textContent = `⏳ ${remaining}s`;
+        if(remaining <= 0){
+          clearInterval(state.timerId);
+          timerEl.textContent = '✔️ Čas vypršel';
+        }
+      },1000);
+    }
+
+    function nextTask(){
+      const t = pickTask(state.currentLevel);
+      const secs = durationFor(t);
+      $('#taskBox').innerHTML = `${t.text}<div class="timer" id="timer"></div>`;
+      startTimer(secs);
+      updateCounter();
+    }
+
+    function resetRounds(){
+      Object.values(state.used).forEach(s=>s.clear());
+      updateCounter();
+      $('#taskBox').textContent = 'Historie kol vymazána.';
+    }
+
+    function init(){
+      $('#levels').addEventListener('click', e=>{
+        const btn = e.target.closest('button[data-level]');
+        if(btn) setLevel(btn.dataset.level);
+      });
+      $('#newTaskBtn').addEventListener('click', nextTask);
+      $('#resetBtn').addEventListener('click', resetRounds);
+      // Help dialog
+      const help = document.getElementById('helpDialog');
+      document.getElementById('helpBtn').addEventListener('click', ()=>help.showModal());
+      document.getElementById('closeHelp').addEventListener('click', ()=>help.close());
+      help.addEventListener('click', (e)=>{ if(e.target===help) help.close(); });
+      document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && help.open) help.close(); });
+      updateCounter();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+  </script>
+</body>
+</html>
